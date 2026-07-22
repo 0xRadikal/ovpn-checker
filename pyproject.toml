@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovpn-checker"
+version = "8.0.0"
+description = "Honest OpenVPN endpoint benchmarker & config optimizer — test .ovpn files, pick the fastest working server, emit a safe optimized config."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "0xRadikal" }]
+keywords = [
+    "openvpn",
+    "ovpn",
+    "vpn",
+    "vpn-checker",
+    "ovpn-checker",
+    "openvpn-config",
+    "vpn-benchmark",
+    "latency",
+    "networking",
+    "cli",
+    "security",
+    "connectivity-test",
+    "server-picker",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Networking",
+    "Topic :: Security",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# The core tool degrades gracefully without any of these.
+crypto = ["cryptography>=41.0"]
+dev = ["pytest>=7.0", "pyflakes>=3.0"]
+
+[project.urls]
+Homepage = "https://github.com/0xRadikal/ovpn-checker"
+Repository = "https://github.com/0xRadikal/ovpn-checker"
+Issues = "https://github.com/0xRadikal/ovpn-checker/issues"
+Changelog = "https://github.com/0xRadikal/ovpn-checker/releases"
+
+[project.scripts]
+ovpn-checker = "ovpn_checker.cli:main"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.setuptools.packages.find]
+include = ["ovpn_checker*"]
+
+[tool.pytest.ini_options]
+testpaths = ["ovpn_checker/tests"]
+addopts = "-q"

@@ -1,0 +1,7 @@
+# Optional. The tool degrades gracefully without any of these.
+# cryptography is only needed if you extend the tool with local crypto helpers;
+# the core benchmarker relies on the system `openvpn` binary for real validation.
+cryptography>=41.0 ; python_version >= "3.8"
+
+# dev/test only
+pytest>=7.0

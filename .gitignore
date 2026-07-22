@@ -1,0 +1,63 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.installed.cfg
+*.egg
+
+# ---- Test / coverage ----
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# ---- Virtualenvs ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Tool output / user data (NEVER commit) ----
+# The optimizer writes configs that may embed private keys.
+optimized.ovpn
+*.ovpn
+!examples/*.ovpn
+*.sqlite
+*.sqlite.gz
+backup_*.sqlite*
+
+# ---- Secrets (NEVER commit) ----
+.env
+*.env
+.env.*
+HP.env
+Req*.env
+app*.env
+sev*.env
+*.key
+*.pem
+seed_bootstrap*
+
+# ---- Editors / OS ----
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ---- Misc ----
+*.log
+*.tmp
+*.bak
+*.tar.gz
